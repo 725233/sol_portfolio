@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// base: "./" keeps asset paths relative, so the built site works on
-// GitHub Pages sub-folders, Netlify, Vercel or any static host.
+// base "/" so pages like /experience/it-support load the site's files from the root.
+// vercel.json sends those page addresses to index.html.
 export default defineConfig({
-  base: "./",
+  base: "/",
   plugins: [react()],
 });
