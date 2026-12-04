@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { experienceAreas, projects } from "../data";
 import { Monitor } from "./Experience";
+import Desk from "./Desk";
 import { Tags } from "./Overlays";
 import { DesignWork, ProjectRow } from "./Sections";
 import { experienceHref, homeHref } from "./paths";
@@ -52,6 +53,20 @@ export default function ExperiencePage({ id }: { id: string }) {
         </ul>
       </section>
 
+      {area.id === "ai-solutions" && (
+        <section className="section wrap xp-section desk-section" aria-labelledby="xp-desk">
+          <div className="desk-intro">
+            <h2 id="xp-desk" className="xp-h2">
+              At my desk
+            </h2>
+            <p className="muted">
+              Everything here is something I work on. Point at an object to see what it is, then open the tool behind it.
+            </p>
+          </div>
+          <Desk />
+        </section>
+      )}
+
       {related.length > 0 && (
         <section className="section wrap xp-section" aria-labelledby="xp-work">
           <h2 id="xp-work" className="xp-h2">
@@ -68,12 +83,26 @@ export default function ExperiencePage({ id }: { id: string }) {
       {area.id === "graphic-design" && <DesignWork />}
 
       <nav className="section wrap xp-next" aria-label="Next experience">
-        <a className="xp-next-link" href={experienceHref(next.id)}>
-          <span className="muted">Next</span>
-          <span className="xp-next-title">{next.label}</span>
+        <a className="next-card" href={experienceHref(next.id)}>
+          <span className="next-text">
+            <span className="next-label">
+              Next experience <span className="next-count">{((i + 1) % experienceAreas.length) + 1} of {experienceAreas.length}</span>
+            </span>
+            <span className="next-title">{next.label}</span>
+            <span className="next-summary">{next.summary}</span>
+            <span className="next-go">
+              Go to {next.label}
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </span>
+          <span className="next-monitor" aria-hidden="true">
+            <Monitor label={next.label} on />
+          </span>
         </a>
-        <a className="btn btn-ghost" href={homeHref("#experience")}>
-          All experience
+        <a className="back-link next-all" href={homeHref("#experience")}>
+          See all experience
         </a>
       </nav>
     </article>

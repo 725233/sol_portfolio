@@ -260,12 +260,15 @@ export function Contact() {
   };
   return (
     <section id="contact" className="section contact wrap" aria-labelledby="contact-title">
+      <div className="contact-card">
+      <span className="contact-glow" aria-hidden="true" />
       <h2 id="contact-title">Let’s build something</h2>
       <p className="muted">
         Open to roles and projects in IT, e-commerce, automation and immersive design. Based in {site.location}.
       </p>
       <a className="contact-email" href={mailto()}>
-        {site.contact.email}
+        {site.contact.email.split("@")[0]}
+        <wbr />@{site.contact.email.split("@")[1]}
       </a>
       <div className="contact-actions">
         <button type="button" className="btn btn-ghost btn-sm" onClick={copy} aria-live="polite">
@@ -289,6 +292,7 @@ export function Contact() {
         <a className="btn btn-gold btn-sm" href={asset(site.cvPath)} download>
           Download CV
         </a>
+      </div>
       </div>
       <footer className="footer">
         <p className="available">
