@@ -1,8 +1,9 @@
 import { useEffect } from "react";
-import { experienceAreas, projects } from "../data";
 import { Monitor } from "./Experience";
+import { experienceAreas, projects } from "../data";
 import Desk from "./Desk";
 import PosterGallery from "./PosterGallery";
+import FacingTitle from "./FacingTitle";
 import { workId } from "./posters";
 import { Tags } from "./Overlays";
 import { ProjectRow } from "./Sections";
@@ -33,14 +34,10 @@ export default function ExperiencePage({ id }: { id: string }) {
             tabIndex={-1}
             style={{ ["--len" as string]: Math.max(...area.label.split(" ").map((w) => w.length)) }}
           >
-            {area.label.replace("-", "\u2011")}
+            <FacingTitle text={area.label} />
           </h1>
-          <p className="muted">{area.where}</p>
           <p className="xp-lead">{area.summary}</p>
-          <Tags items={area.tools} />
-        </div>
-        <div className="xp-hero-monitor" aria-hidden="true">
-          <Monitor label={area.label} on big />
+          {area.tools.length > 0 && <Tags items={area.tools} />}
         </div>
       </header>
 

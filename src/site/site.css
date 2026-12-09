@@ -1166,13 +1166,8 @@ dialog::backdrop {
 /* ───────────── Experience pages ───────────── */
 
 .xp-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 6vw, 80px);
-  align-items: center;
-  min-height: 88svh;
-  padding-top: 120px;
-  padding-bottom: 40px;
+  padding-top: clamp(120px, 14vw, 168px);
+  padding-bottom: 0;
 }
 .back-link {
   display: inline-block;
@@ -1194,6 +1189,44 @@ dialog::backdrop {
   letter-spacing: -0.02em;
   text-transform: uppercase;
   margin-bottom: 16px;
+}
+/* letters that turn to face the cursor, with real thickness behind them */
+.ft {
+  --depth: 0.16em;
+  --edge: var(--gold);
+  --back: #7a3d00;
+  perspective: 900px;
+}
+:root[data-theme="light"] .ft {
+  --edge: #c27a12;
+  --back: #5a3200;
+}
+.ft-w {
+  display: inline-block;
+  white-space: nowrap;
+  transform-style: preserve-3d;
+}
+.ft-l {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.ft.is-facing .ft-l {
+  transition-duration: 0.18s;
+}
+.ft-face {
+  position: relative;
+  display: block;
+  transform: translateZ(0.5px);
+}
+/* each layer sits a little further back and a little darker, from gold edge to deep amber */
+.ft-side {
+  position: absolute;
+  inset: 0;
+  color: color-mix(in srgb, var(--back) calc(var(--k) * 8%), var(--edge));
+  transform: translateZ(calc(var(--depth) / -12 * var(--k)));
 }
 .xp-hero h1:focus {
   outline: none;
@@ -1313,13 +1346,7 @@ dialog::backdrop {
 }
 @media (max-width: 860px) {
   .xp-hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
     padding-top: 104px;
-  }
-  .xp-hero-monitor {
-    order: -1;
-    max-width: 340px;
   }
   .xp-points {
     grid-template-columns: minmax(0, 1fr);

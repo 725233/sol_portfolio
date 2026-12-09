@@ -761,7 +761,7 @@ export const experienceAreas: {
         to: "Celestial Flight",
       },
     ],
-    tools: ["Print", "Packaging", "Motion graphics", "3D animation", "Three.js"],
+    tools: [],
     projects: [],
   },
 ];
