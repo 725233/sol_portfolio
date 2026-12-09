@@ -260,9 +260,6 @@ export default function Desk() {
           </div>
         )}
       </div>
-      <p className="desk-hint" aria-hidden="true">
-        {item ? "Click or tap again to open it" : "Point at or tap anything on my desk"}
-      </p>
     </div>
   );
 }

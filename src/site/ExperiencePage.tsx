@@ -2,8 +2,10 @@ import { useEffect } from "react";
 import { experienceAreas, projects } from "../data";
 import { Monitor } from "./Experience";
 import Desk from "./Desk";
+import PosterGallery from "./PosterGallery";
+import { workId } from "./posters";
 import { Tags } from "./Overlays";
-import { DesignWork, ProjectRow } from "./Sections";
+import { ProjectRow } from "./Sections";
 import { experienceHref, homeHref } from "./paths";
 
 /** A page of its own for one experience area, at /experience/<id>. */
@@ -47,9 +49,21 @@ export default function ExperiencePage({ id }: { id: string }) {
           What I do
         </h2>
         <ul className="xp-points">
-          {area.points.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
+          {area.points.map((p) =>
+            typeof p === "string" ? (
+              <li key={p}>{p}</li>
+            ) : (
+              <li key={p.title} className="has-title">
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                {p.to && (
+                  <a href={`#${workId(p.to)}`} onClick={(e) => jumpTo(e, workId(p.to!))}>
+                    See it on the wall
+                  </a>
+                )}
+              </li>
+            ),
+          )}
         </ul>
       </section>
 
@@ -59,9 +73,6 @@ export default function ExperiencePage({ id }: { id: string }) {
             <h2 id="xp-desk" className="xp-h2">
               At my desk
             </h2>
-            <p className="muted">
-              Everything here is something I work on. Point at an object to see what it is, then open the tool behind it.
-            </p>
           </div>
           <Desk />
         </section>
@@ -80,7 +91,7 @@ export default function ExperiencePage({ id }: { id: string }) {
         </section>
       )}
 
-      {area.id === "graphic-design" && <DesignWork />}
+      {area.id === "graphic-design" && <PosterGallery />}
 
       <nav className="section wrap xp-next" aria-label="Next experience">
         <a className="next-card" href={experienceHref(next.id)}>
@@ -121,4 +132,14 @@ export function Missing() {
       </a>
     </section>
   );
+}
+
+/** Scrolls to a piece on the Work wall without touching the page's route. */
+function jumpTo(e: React.MouseEvent, id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  el.querySelector<HTMLElement>(".gw-frame")?.focus({ preventScroll: true });
 }

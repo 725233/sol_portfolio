@@ -49,7 +49,6 @@ export default function Experience() {
       <h2 id="experience-title" className="xp-title">
         My experience
       </h2>
-      <p className="muted xp-hint">Pick a screen to see what I do.</p>
       <ul className="monitors" aria-label="Experience areas">
         {experienceAreas.map((a) => (
           <li key={a.id}>

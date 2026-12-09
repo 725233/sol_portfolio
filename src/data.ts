@@ -663,7 +663,8 @@ export const experienceAreas: {
   label: string;
   where: string;
   summary: string;
-  points: string[];
+  /** A plain line, or a heading with a line under it and an optional piece on the Work wall to jump to. */
+  points: (string | { title: string; text: string; to?: string })[];
   tools: string[];
   projects: string[];
   link?: { href: string; label: string };
@@ -735,14 +736,32 @@ export const experienceAreas: {
   {
     id: "graphic-design",
     label: "Graphic Design",
-    where: "Motion, 3D and immersive spaces",
-    summary: "Motion graphics, 3D animation and light, from short brand intros to a walk-in LED room.",
+    where: "Print, packaging, motion and 3D",
+    summary:
+      "Event print, product packaging, logo animation and 3D, from A4 posters to a walk-in LED room.",
     points: [
-      "RC Corner Chinese New Year, a three-wall immersive LED experience",
-      "JSS Media animated intro with gold typography and light effects",
-      "Motion graphics and 3D animation for brands",
+      {
+        title: "Print and events",
+        text: "A tri-fold leaflet and a set of A4 posters for the Raspberry Pi Ultimate Lab.",
+        to: "Raspberry Pi Ultimate Lab",
+      },
+      {
+        title: "Packaging",
+        text: "Four cover designs for BD Ultrasonic's solid-state battery.",
+        to: "BD Ultrasonic Solid-State Battery",
+      },
+      {
+        title: "Motion and logo animation",
+        text: "A brand intro and a sand-formed logo reveal for JSS Media.",
+        to: "JSS Media Intro",
+      },
+      {
+        title: "3D and immersive",
+        text: "A Chinese New Year flight simulation and a three-wall LED room for RC Corner.",
+        to: "Celestial Flight",
+      },
     ],
-    tools: ["Motion graphics", "3D animation", "Video", "Three.js"],
+    tools: ["Print", "Packaging", "Motion graphics", "3D animation", "Three.js"],
     projects: [],
   },
 ];

@@ -59,9 +59,6 @@ export default function AboutIntro() {
         <h2 id="about-title" className="human-title">
           About me
         </h2>
-        <p className="muted human-hint">
-          Welcome to my computer. Drag the windows around, close a few, and double-click an icon to open it again.
-        </p>
       </div>
       <Desktop98 />
       <h3 className="sub-head">My path</h3>
